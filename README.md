@@ -1,5 +1,5 @@
 # Advent of Code 2026
-### Solution in Swift for the 2026 edition of Advent of Code.
+### Solutions in Swift for the 2026 edition of Advent of Code.
 
 The aim is to provide working solutions for the 2026 edition of Advent of Code. I'm not trying to solve them the instant they are released, and I'm not looking for the most elegant soloution. If my first working solution to a puzzle is a brute force monster that's what I'm posting - as long as it completes in a reasonable time limit.
 
