@@ -5,4 +5,5 @@ import Foundation
 //Advent3().run()
 //Advent4().run()
 //Advent5().run()
-Advent6().run()
+//Advent6().run()
+Advent7().run()
