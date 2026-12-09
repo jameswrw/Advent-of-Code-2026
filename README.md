@@ -31,4 +31,6 @@ The aim is to provide working solutions for the 2026 edition of Advent of Code. 
 	3. Add the results to the set
 	4. Repeat until the set stops growing - this means every button generates a previously generated value, so you're not going to see anything new from now on.
 	5. Sum up all the values in the set.
+* 6a: Parse input into a set of nodes and assemble into a grid. Arbitarily put the smalles corner id in the top right for reproducibility, and return the centre light id.
+* 6b: Easy enough once the rotation function actually rotates rather than transposes 🙈. Try the various rotations and flips. When one of them matches the positions of lights 1,2, and 3 return the coordinates of light 2026.
  
