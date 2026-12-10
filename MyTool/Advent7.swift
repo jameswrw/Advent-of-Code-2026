@@ -21,29 +21,30 @@ struct Advent7 {
     D is between E and B
     """
     
-    enum Instruction {
+    enum Instruction: Hashable {
         case isAt(x: Int, y: Int)
         case isFrom(x: Int, y: Int, start: String)
         case isBetween(start: String, end: String)
     }
     
-    typealias Definitions = [String: Instruction]
+    typealias Definitions = [String: Set<Instruction>]
 
     func run() {
-        partA(input: advent7Input)
-//        partB(input: advent7Input)
+//        partA(input: advent7Input)
+        partB(input: advent7Input)
     }
     
     private func partA(input: String) {
         let definitions = parse(input: input)
-        let coords = resolve(instruction: definitions["SHOVEL"]!, using: definitions)
-        print("7a: \(coords)")
+        if let coords = resolve(instructions: definitions["SHOVEL"]!, using: definitions) {
+            print("7a: \(coords)")
+        }
     }
     
     private func partB(input: String) {
         let definitions = parse(input: input)
-        for key in definitions.keys {
-            print(key, resolve(instruction: definitions[key]!, using: definitions))
+        if let coords = resolve(instructions: definitions["PCR"]!, using: definitions) {
+            print("7b: \(coords)")
         }
     }
     
@@ -53,31 +54,41 @@ struct Advent7 {
         var definitions = Definitions()
         for line in lines {
             if let match = line.firstMatch(of: /(\w+) is at (\d+),(\d+)/) {
-                definitions[String(match.1)] = .isAt(x: Int(match.2)!, y: Int(match.3)!)
+                definitions[String(match.1), default: []].insert(.isAt(x: Int(match.2)!, y: Int(match.3)!))
             } else if let match = line.firstMatch(of: /(\w+) is ([+-])(\d+),([+-])(\d+) from (\w+)/) {
                 var x = Int(match.3)!
                 if match.2 == "-" { x = -x }
                 var y = Int(match.5)!
                 if match.4 == "-" { y = -y }
-                definitions[String(match.1)] = .isFrom(x: x, y: y, start: String(match.6))
+                definitions[String(match.1), default: []].insert(.isFrom(x: x, y: y, start: String(match.6)))
             } else if let match = line.firstMatch(of: /(\w+) is between (\w+) and (\w+)/) {
-                definitions[String(match.1)] = .isBetween(start: String(match.2), end: String(match.3))
+                definitions[String(match.1), default: []].insert(.isBetween(start: String(match.2), end: String(match.3)))
             }
         }
         return definitions
     }
     
-    private func resolve(instruction: Instruction, using definitions: Definitions) -> (Int, Int) {
-        switch instruction {
-        case .isAt(x: let x, y: let y):
-            return (x, y)
-        case .isFrom(x: let x, y: let y, start: let start):
-            let startCoords = resolve(instruction: definitions[start]!, using: definitions)
-            return (startCoords.0 + x, startCoords.1 + y)
-        case .isBetween(start: let start, end: let end):
-            let startCoords = resolve(instruction: definitions[start]!, using: definitions)
-            let endCoords = resolve(instruction: definitions[end]!, using: definitions)
-            return ((startCoords.0 + endCoords.0) / 2, (startCoords.1 + endCoords.1) / 2)
+    private func resolve(instructions: Set<Instruction>, using definitions: Definitions) -> (Int, Int)? {
+        for instruction in instructions {
+            switch instruction {
+            case .isAt(x: let x, y: let y):
+                return (x, y)
+            case .isFrom(x: let x, y: let y, start: let start):
+                guard let instructions = definitions[start] else { continue }
+                
+                let startCoords = resolve(instructions: instructions, using: definitions)
+                guard let startCoords else { continue }
+                return (startCoords.0 + x, startCoords.1 + y)
+            case .isBetween(start: let start, end: let end):
+                guard let startInstructions = definitions[start] else { continue }
+                guard let endInstructions = definitions[end] else { continue }
+
+                let startCoords = resolve(instructions: startInstructions, using: definitions)
+                let endCoords = resolve(instructions: endInstructions, using: definitions)
+                guard let startCoords, let endCoords else { continue }
+                return ((startCoords.0 + endCoords.0) / 2, (startCoords.1 + endCoords.1) / 2)
+            }
         }
+        return nil
     }
 }
