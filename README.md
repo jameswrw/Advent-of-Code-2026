@@ -33,4 +33,8 @@ The aim is to provide working solutions for the 2026 edition of Advent of Code. 
 	5. Sum up all the values in the set.
 * 6a: Parse input into a set of nodes and assemble into a grid. Arbitarily put the smalles corner id in the top right for reproducibility, and return the centre light id.
 * 6b: Easy enough once the rotation function actually rotates rather than transposes 🙈. Try the various rotations and flips. When one of them matches the positions of lights 1,2, and 3 return the coordinates of light 2026.
+* 7a: Simple enough just apply the instructions recursively. Start at trying to resolve SHOVEL and let it roll.
+* 7b: Not so simple. You end up needing to solve simultaneous equations because you have locations that aren't trivially resolvable like in 7a. The solution rephrases the instructions as equations, then sets about solving them, and if/when it finds X it reports the coordinates. I asked AI how to go about solving the equations, and let it do it's thing. The realistic alternative is go use Z3, which I find equally unsatisfactory. Not my favourite type of puzzle.
+* 8a: Easy - just turn the crank, expand the seed, and when it's large enough extract the password.
+* 8b: Not easy. There's not enough memory to hold the expanded key, and the iterations required to get there you don't have time to reach a recursive solution.
  
